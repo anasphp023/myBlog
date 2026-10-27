@@ -1,6 +1,9 @@
 ---
 title: "CV"
 type: "cv"
+# CV retired for now. Flip this to false (or delete the line) and uncomment
+# the blocks marked "CV page retired" to put the page back.
+draft: true
 description: "CV of Anas Hamidi — Penetration Tester and Application Security specialist based in Germany. 3 years of offensive-security experience, 50+ reported vulnerabilities."
 subtitle: "Application Security · Penetration Tester · Cybersecurity Specialist"
 location: "Gerbrunn (Würzburg), Germany"

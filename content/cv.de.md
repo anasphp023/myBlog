@@ -1,6 +1,9 @@
 ---
 title: "Lebenslauf"
 type: "cv"
+# CV retired for now. Flip this to false (or delete the line) and uncomment
+# the blocks marked "CV page retired" to put the page back.
+draft: true
 description: "Lebenslauf von Anas Hamidi — Penetration Tester und Application-Security-Spezialist in Deutschland. 3 Jahre Offensive-Security-Erfahrung, 50+ gemeldete Schwachstellen."
 subtitle: "Application Security · Penetration Tester · Cybersecurity-Spezialist"
 location: "Gerbrunn (Raum Würzburg), Deutschland"

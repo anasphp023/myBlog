@@ -155,10 +155,11 @@ defaultContentLanguageInSubdir = false
     name = "About"
     pageRef = "/about"
     weight = 30
-  [[languages.en.menus.main]]
-    name = "CV"
-    pageRef = "/cv"
-    weight = 45
+  # CV page retired -- uncomment to restore.
+  # [[languages.en.menus.main]]
+  #   name = "CV"
+  #   pageRef = "/cv"
+  #   weight = 45
   [[languages.en.menus.main]]
     name = "YouTube"
     pageRef = "/youtube"
@@ -198,10 +199,11 @@ defaultContentLanguageInSubdir = false
     name = "Über mich"
     pageRef = "/about"
     weight = 30
-  [[languages.de.menus.main]]
-    name = "Lebenslauf"
-    pageRef = "/cv"
-    weight = 45
+  # CV page retired -- uncomment to restore.
+  # [[languages.de.menus.main]]
+  #   name = "Lebenslauf"
+  #   pageRef = "/cv"
+  #   weight = 45
   [[languages.de.menus.main]]
     name = "YouTube"
     pageRef = "/youtube"

@@ -16,8 +16,10 @@
       <a href="{{ "/tags/" | relLangURL }}">{{ i18n "tagsLabel" }}</a>
       <span aria-hidden="true">·</span>
       <a href="{{ "/about/" | relLangURL }}">{{ i18n "aboutLabel" | default "About" }}</a>
+      {{/* CV page retired -- uncomment to restore.
       <span aria-hidden="true">·</span>
       <a href="{{ "/cv/" | relLangURL }}">{{ i18n "cvLabel" | default "CV" }}</a>
+      */}}
       {{ with site.Home.OutputFormats.Get "RSS" }}
         <span aria-hidden="true">·</span>
         <a href="{{ "/index.xml" | relLangURL }}" class="footer-rss">
