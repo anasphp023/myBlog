@@ -2383,3 +2383,49 @@ body .about-split .about-main { max-width: none; }
 /* Home focus cards: same icon badge as the About page areas. */
 .pillar-head { display: flex; align-items: center; gap: 0.6rem; }
 .pillar-head .about-area-icon { width: 30px; height: 30px; }
+
+/* About card: working languages under the stats. */
+.about-card-langs {
+  width: 100%;
+  margin-top: 0.75rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--border-color);
+}
+.about-card-langs-label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.66rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.about-card-langs ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.3rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.about-card-langs li {
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+}
+
+/* Short screens: the languages row made the profile card the tallest
+   column, so shrink the card a little there. */
+@media (min-width: 861px) and (max-height: 700px) {
+  .about-page.about-split .about-page-avatar { width: 104px; height: 104px; }
+  .about-split .about-card { padding: 0.9rem 0.9rem; }
+  .about-split .about-card-name { margin-top: 0.5rem; font-size: 1.25rem; }
+  .about-split .about-card-role { margin-bottom: 0.55rem; }
+  .about-split .about-card-cta { margin-top: 0.7rem; }
+  .about-split .about-card-stats { margin-top: 0.7rem; padding-top: 0.6rem; }
+  .about-card-langs { margin-top: 0.6rem; padding-top: 0.55rem; }
+}

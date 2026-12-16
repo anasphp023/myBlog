@@ -48,6 +48,13 @@
             {{ end }}
           </ul>
         {{ end }}
+
+        {{ with .Params.spoken }}
+          <div class="about-card-langs">
+            <span class="about-card-langs-label">{{ .label }}</span>
+            <ul>{{ range .items }}<li>{{ . }}</li>{{ end }}</ul>
+          </div>
+        {{ end }}
       </div>
     </aside>
 
