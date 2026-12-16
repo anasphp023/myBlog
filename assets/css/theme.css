@@ -2164,3 +2164,85 @@ body .post-image-single { margin: 1.5rem 0 2rem; }
   color: var(--text-muted);
   font-size: 0.88rem;
 }
+
+/* ==========================================================================
+   About: one screen
+   The whole page fits a laptop viewport (about 1366x650 and up) without
+   scrolling: smaller avatar, stats in one row, the three areas side by side,
+   and Community / Open to Opportunities as a pair. The content column drops
+   the 820px prose cap because no line here runs long enough to need it.
+   Below 1100px it falls back to a normal scrolling column.
+   ========================================================================== */
+/* Desktop only: unscoped, this out-specified the theme's 860px rule and kept
+   two columns on phones. */
+@media (min-width: 861px) {
+  body .about-page.about-split {
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 2.25rem;
+    padding-top: 0;
+  }
+}
+body .about-split .about-main { max-width: none; }
+.about-split .about-side { top: 88px; }
+.about-split .about-card { padding: 1.1rem 1rem; }
+.about-page.about-split .about-page-avatar { width: 130px; height: 130px; }
+.about-split .about-card-name { margin-top: 0.7rem; }
+.about-split .about-card-role { margin-bottom: 0.75rem; }
+.about-split .about-card-cta { margin-top: 0.9rem; }
+.about-split .about-card-stats {
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 0.9rem;
+  padding-top: 0.75rem;
+}
+
+.about-split .about-main > p:first-child {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin: 0 0 1rem;
+}
+.about-split .about-main p { font-size: 0.92rem; line-height: 1.55; margin: 0.35rem 0 0; }
+
+.about-areas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  /* Each card sizes to its own text, so a long first card does not stretch
+     the other two into empty boxes. */
+  align-items: start;
+}
+.about-area {
+  padding: 0.9rem 1rem 1rem;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-top: 3px solid var(--accent-primary);
+  border-radius: 0.5rem;
+}
+.about-page .about-content-full .about-area h3 {
+  font-size: 1rem;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.about-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  margin-top: 1.25rem;
+}
+.about-page .about-content-full .about-pair h2 {
+  font-size: 1.15rem;
+  margin: 0;
+  padding-bottom: 0.25rem;
+}
+
+/* Eight icons at the theme's 1rem gap overflowed the 260px card. */
+.about-split .about-page-social .social-links {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+@media (max-width: 1100px) {
+  .about-areas, .about-pair { grid-template-columns: minmax(0, 1fr); }
+  .about-pair { gap: 1.25rem; }
+}

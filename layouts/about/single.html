@@ -24,6 +24,13 @@
           </div>
         {{ end }}
 
+        {{ with site.Params.social.email }}
+          <a class="about-card-cta" href="mailto:{{ . }}">
+            <svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm0 2v.51l8 5 8-5V6H4Zm16 2.86-7.47 4.67a1 1 0 0 1-1.06 0L4 8.86V18h16V8.86Z"/></svg>
+            {{ i18n "contactMe" | default "Contact me" }}
+          </a>
+        {{ end }}
+
         {{/* CV page retired -- uncomment to restore.
         <a class="about-card-cta" href="{{ "/cv/" | relLangURL }}">
           <svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16"><path fill="currentColor" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm0 2.5L17.5 8H14V4.5ZM8 12h8v2H8v-2Zm0 4h8v2H8v-2Z"/></svg>
