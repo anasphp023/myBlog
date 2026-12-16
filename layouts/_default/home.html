@@ -3,8 +3,10 @@
        default language's posts. The cards link straight to the English
        articles; the surrounding page stays German. */}}
   {{ $posts := where site.RegularPages "Type" "posts" }}
+  {{ $fallback := false }}
   {{ if not $posts }}
     {{ $posts = where (partial "posts-site.html" .).RegularPages "Type" "posts" }}
+    {{ $fallback = true }}
   {{ end }}
 
   <!-- Hero: deliberately compact so the first post is visible without scrolling -->
@@ -22,7 +24,7 @@
               <span class="hero-title-line2">{{ site.Params.heroTitleLine2 }}</span>
             {{ end }}
           </h1>
-          {{ with (or site.Params.description .Description) }}
+          {{ with (or site.Params.heroSubtitle site.Params.description .Description) }}
             <p class="hero-subtitle">{{ . }}</p>
           {{ end }}
 
@@ -38,6 +40,13 @@
           {{ end }}
 
           <div class="hero-cta">
+            {{/* First, so a recruiter reaches you in one click. */}}
+            {{ with site.Params.social.email }}
+              <a class="hero-btn" href="mailto:{{ . }}">
+                <svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm0 2v.51l8 5 8-5V6H4Zm16 2.86-7.47 4.67a1 1 0 0 1-1.06 0L4 8.86V18h16V8.86Z"/></svg>
+                {{ i18n "contactMe" | default "Contact me" }}
+              </a>
+            {{ end }}
             <a class="hero-btn" href="{{ "/posts/" | relLangURL }}">{{ i18n "readBlog" | default "Read the blog" }}</a>
             <a class="hero-btn" href="{{ "/youtube/" | relLangURL }}">
               <svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3 3 0 0 0 .5 6.2C0 8.08 0 12 0 12s0 3.92.5 5.8a3 3 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51A3 3 0 0 0 23.5 17.8C24 15.92 24 12 24 12s0-3.92-.5-5.8ZM9.55 15.57V8.43L15.82 12l-6.27 3.57Z"/></svg>
@@ -76,8 +85,35 @@
   </section>
 
   <div class="home-container">
+    {{/* What the site is about, before the blog: frames the posts as evidence
+         of three skill areas rather than leading with bug bounty. Cards come
+         from params.pillars in hugo.toml, one list per language. */}}
+    {{ with site.Params.pillars }}
+      <section class="pillars-section" aria-labelledby="pillars-title">
+        <h2 class="posts-title" id="pillars-title">{{ i18n "focusAreas" | default "Focus areas" }}</h2>
+        <div class="pillars-grid">
+          {{ range . }}
+            {{ $external := hasPrefix .url "http" }}
+            <article class="pillar-card">
+              <h3 class="pillar-title">{{ .title }}</h3>
+              <p class="pillar-text">{{ .text }}</p>
+              {{ if and .url .linkLabel }}
+                <a class="pillar-link" href="{{ if $external }}{{ .url }}{{ else }}{{ .url | relURL }}{{ end }}"
+                  {{- if $external }} target="_blank" rel="noopener"{{ end }}>
+                  {{ .linkLabel }} &rarr;
+                </a>
+              {{ end }}
+            </article>
+          {{ end }}
+        </div>
+      </section>
+    {{ end }}
+
     <section class="posts-section">
       <h2 class="posts-title">{{ i18n "recentPosts" }}</h2>
+      {{ if $fallback }}
+        <p class="posts-lang-note">{{ i18n "postsInEnglish" | default "The write-ups themselves are in English." }}</p>
+      {{ end }}
 
       {{/* Grid, not the theme's vertical list: one row of three uses the
            horizontal space instead of stacking, so the YouTube block below

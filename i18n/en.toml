@@ -28,3 +28,7 @@ cvLabel = "CV"
 
 # Hero button linking to the CTF at ctf.anashamidi.com.
 playCtf = "Play my CTF"
+
+# Home: hero contact button and focus-area cards
+contactMe = "Contact me"
+focusAreas = "Focus areas"

@@ -1485,6 +1485,49 @@ body .sticky-header.scrolled {
 }
 
 /* ==========================================================================
+   Home: "Focus areas" cards between the hero and the latest posts
+   ========================================================================== */
+.pillars-section { margin-top: 0.5rem; }
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.4rem;
+}
+.pillar-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.1rem 1.15rem 1.15rem;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-top: 3px solid var(--accent-primary);
+  border-radius: 0.5rem;
+}
+.pillar-title {
+  font-family: var(--font-heading);
+  font-size: 1.02rem;
+  line-height: 1.35;
+  color: var(--text-primary);
+}
+.pillar-text {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+/* Pinned to the bottom so the links line up across cards of uneven text. */
+.pillar-link {
+  margin-top: auto;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--accent-primary);
+  text-decoration: none;
+}
+.pillar-link:hover { color: var(--accent-hover); text-decoration: underline; }
+@media (max-width: 1024px) {
+  .pillars-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+}
+
+/* ==========================================================================
    Author byline above each post
    ========================================================================== */
 .author-card {
