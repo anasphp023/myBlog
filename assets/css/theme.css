@@ -2429,3 +2429,16 @@ body .about-split .about-main { max-width: none; }
   .about-split .about-card-stats { margin-top: 0.7rem; padding-top: 0.6rem; }
   .about-card-langs { margin-top: 0.6rem; padding-top: 0.55rem; }
 }
+
+/* Secondary CTA on the About card (outline) so the filled "Contact me"
+   stays the single primary action. Sits just under it. */
+.about-split .about-card-cta.about-card-cta-ghost {
+  margin-top: 0.5rem;
+  color: var(--accent-primary);
+  background: transparent;
+  border: 1px solid var(--accent-primary);
+}
+.about-split .about-card-cta.about-card-cta-ghost:hover {
+  color: #fff;
+  background: var(--accent-primary);
+}

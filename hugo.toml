@@ -67,6 +67,9 @@ defaultContentLanguageInSubdir = false
   # CTF built for Rushd.sy. Empty or removed -> the hero button disappears.
   # Must stay above the [params.*] sub-tables for the same reason ogImage does.
   ctfUrl = "https://ctf.anashamidi.com"
+  # Redacted sample penetration-test report (PDF in static/). Empty or removed
+  # -> the "Sample report" buttons on the home hero and About card disappear.
+  sampleReportUrl = "/Anas-Hamidi-Sample-Pentest-Report.pdf"
 
   # Byline shown above every post (layouts/partials/author-card.html).
   [params.authorBio]
