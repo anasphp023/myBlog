@@ -1490,8 +1490,9 @@ body .sticky-header.scrolled {
 .pillars-section { margin-top: 0.5rem; }
 .pillars-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.4rem;
+  /* Four areas: one row on wide screens, 2x2 on tablets, a column on phones. */
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.2rem;
 }
 .pillar-card {
   display: flex;
@@ -1523,8 +1524,11 @@ body .sticky-header.scrolled {
   text-decoration: none;
 }
 .pillar-link:hover { color: var(--accent-hover); text-decoration: underline; }
-@media (max-width: 1024px) {
-  .pillars-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+@media (max-width: 1200px) {
+  .pillars-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+}
+@media (max-width: 640px) {
+  .pillars-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* ==========================================================================
@@ -2168,10 +2172,10 @@ body .post-image-single { margin: 1.5rem 0 2rem; }
 /* ==========================================================================
    About: one screen
    The whole page fits a laptop viewport (about 1366x650 and up) without
-   scrolling: smaller avatar, stats in one row, the three areas side by side,
-   and Community / Open to Opportunities as a pair. The content column drops
-   the 820px prose cap because no line here runs long enough to need it.
-   Below 1100px it falls back to a normal scrolling column.
+   scrolling: compact profile card, the four areas as a 2x2 grid of icon
+   cards, then "Open to opportunities" (role chips) beside "Community".
+   Content comes from front matter; see layouts/about/single.html.
+   Below 1100px the grids collapse into one scrolling column.
    ========================================================================== */
 /* Desktop only: unscoped, this out-specified the theme's 860px rule and kept
    two columns on phones. */
@@ -2194,47 +2198,6 @@ body .about-split .about-main { max-width: none; }
   margin-top: 0.9rem;
   padding-top: 0.75rem;
 }
-
-.about-split .about-main > p:first-child {
-  font-size: 1rem;
-  line-height: 1.6;
-  margin: 0 0 1rem;
-}
-.about-split .about-main p { font-size: 0.92rem; line-height: 1.55; margin: 0.35rem 0 0; }
-
-.about-areas {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-  /* Each card sizes to its own text, so a long first card does not stretch
-     the other two into empty boxes. */
-  align-items: start;
-}
-.about-area {
-  padding: 0.9rem 1rem 1rem;
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-color);
-  border-top: 3px solid var(--accent-primary);
-  border-radius: 0.5rem;
-}
-.about-page .about-content-full .about-area h3 {
-  font-size: 1rem;
-  line-height: 1.3;
-  margin: 0;
-}
-
-.about-pair {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2rem;
-  margin-top: 1.25rem;
-}
-.about-page .about-content-full .about-pair h2 {
-  font-size: 1.15rem;
-  margin: 0;
-  padding-bottom: 0.25rem;
-}
-
 /* Eight icons at the theme's 1rem gap overflowed the 260px card. */
 .about-split .about-page-social .social-links {
   flex-wrap: wrap;
@@ -2242,7 +2205,181 @@ body .about-split .about-main { max-width: none; }
   gap: 0.5rem;
 }
 
-@media (max-width: 1100px) {
-  .about-areas, .about-pair { grid-template-columns: minmax(0, 1fr); }
-  .about-pair { gap: 1.25rem; }
+.about-split .about-main p {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  margin: 0;
+  color: var(--text-secondary);
 }
+.about-split .about-main p strong { color: var(--text-primary); }
+/* Out-specifies the older ".about-main > p:first-child" lead rule. */
+.about-split .about-main > p.about-lead {
+  font-size: 0.98rem;
+  line-height: 1.6;
+  margin: 0 0 1rem;
+}
+
+.about-areas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+.about-area {
+  padding: 0.75rem 0.95rem 0.85rem;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 0.6rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.about-area:hover {
+  border-color: var(--card-glow-border);
+  box-shadow: 0 0 24px var(--card-glow);
+}
+.about-area-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.4rem;
+}
+.about-area-icon {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  color: var(--accent-primary);
+  background: var(--accent-mid-purple-rgba-01);
+}
+.about-page .about-content-full h2.about-area-title {
+  font-size: 0.98rem;
+  line-height: 1.3;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--text-primary);
+}
+
+/* The hiring pitch: one accent bar, title and role chips on one row. */
+.about-open {
+  margin-top: 0.9rem;
+  padding: 0.75rem 1rem 0.8rem;
+  border: 1px solid var(--card-glow-border);
+  border-left: 3px solid var(--accent-primary);
+  border-radius: 0.6rem;
+  background: var(--accent-mid-purple-rgba-05);
+}
+.about-open-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.9rem;
+  margin-bottom: 0.5rem;
+}
+.about-page .about-content-full .about-open h2 {
+  font-size: 1.02rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.about-roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.about-roles li {
+  margin: 0;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent-primary);
+  background: var(--bg-primary);
+  border: 1px solid var(--card-glow-border);
+}
+
+@media (max-width: 1100px) {
+  .about-areas { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Short laptop screens (e.g. 1280x720, ~600px of viewport): slightly
+   tighter type so the About page still ends above the fold. */
+@media (min-width: 1101px) and (max-width: 1340px) and (max-height: 700px) {
+  .about-split .about-main > p.about-lead { font-size: 0.92rem; line-height: 1.5; margin-bottom: 0.75rem; }
+  .about-split .about-main p { font-size: 0.85rem; line-height: 1.48; }
+  .about-areas { gap: 0.65rem; }
+  .about-area { padding: 0.6rem 0.85rem 0.7rem; }
+  .about-area-head { margin-bottom: 0.3rem; }
+  .about-open { margin-top: 0.7rem; padding: 0.6rem 0.85rem 0.65rem; }
+  .about-open-head { gap: 0.4rem 0.7rem; margin-bottom: 0.35rem; }
+  .about-roles li { font-size: 0.72rem; padding: 0.18rem 0.55rem; }
+}
+
+/* ==========================================================================
+   /posts/: page header and two-column card grid
+   ========================================================================== */
+.posts-head { margin-bottom: 1.25rem; }
+.posts-head-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.9rem;
+}
+.posts-head-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  margin: 0;
+}
+.posts-head-count {
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent-primary);
+  background: var(--accent-mid-purple-rgba-01);
+}
+.posts-head-desc {
+  margin: 0.5rem 0 0;
+  max-width: 70ch;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+.posts-head-lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.45rem 0 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* Same card as the home grid, two across, but with the summary kept
+   (clamped to three lines so the rows stay even). */
+.posts-list.posts-grid.posts-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.posts-grid-2 .post-image { height: 200px; }
+.posts-grid-2 .post-title { font-size: 1.08rem; }
+/* Same specificity as the home grid's "display: none", later in the file. */
+.posts-grid-2 .post-description {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  margin: 0;
+}
+@media (max-width: 640px) {
+  .posts-list.posts-grid.posts-grid-2 { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Home focus cards: same icon badge as the About page areas. */
+.pillar-head { display: flex; align-items: center; gap: 0.6rem; }
+.pillar-head .about-area-icon { width: 30px; height: 30px; }

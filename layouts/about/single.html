@@ -51,7 +51,40 @@
       </div>
     </aside>
 
+    {{/* The page is built from front matter (lead, areas, community, open)
+         rather than one markdown body, so it can lay out as cards and fit
+         on one desktop screen. Any markdown body is still rendered last. */}}
     <div class="about-main about-content-full">
+      {{ with .Params.lead }}<p class="about-lead">{{ . | markdownify }}</p>{{ end }}
+
+      {{ with .Params.areas }}
+        <div class="about-areas">
+          {{ range . }}
+            <section class="about-area">
+              <div class="about-area-head">
+                {{ with .icon }}<span class="about-area-icon">{{ partial "area-icon.html" . }}</span>{{ end }}
+                <h2 class="about-area-title">{{ .title }}</h2>
+              </div>
+              <p>{{ .text | markdownify }}</p>
+            </section>
+          {{ end }}
+        </div>
+      {{ end }}
+
+      {{ with .Params.open }}
+        <section class="about-open">
+          <div class="about-open-head">
+            <h2>{{ .title }}</h2>
+            {{ with .roles }}
+              <ul class="about-roles">
+                {{ range . }}<li>{{ . }}</li>{{ end }}
+              </ul>
+            {{ end }}
+          </div>
+          {{ with .text }}<p>{{ . | markdownify }}</p>{{ end }}
+        </section>
+      {{ end }}
+
       {{ .Content }}
     </div>
   </article>

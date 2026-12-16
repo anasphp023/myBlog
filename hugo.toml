@@ -54,7 +54,7 @@ defaultContentLanguageInSubdir = false
 [params]
   enableIntegrity = false
   relatedPostsCount = 3
-  description = "Anas Hamidi: information security and penetration testing portfolio. Web, API and infrastructure security assessments, Linux and Active Directory, security automation, and technical write-ups."
+  description = "Anas Hamidi: information security and penetration testing portfolio. Web, API and infrastructure security assessments, ISO 27001 / BSI IT-Grundschutz / NIS2, Linux and Active Directory, and security automation."
   author = "Anas Hamidi"
   heroTitleLine1 = "Anas Hamidi"
   heroTitleLine2 = "Information Security, Penetration Testing & System Analysis"
@@ -131,12 +131,12 @@ defaultContentLanguageInSubdir = false
     weight = 2
     title = "Anas Hamidi"
     [languages.en.params]
-      description = "Anas Hamidi: information security and penetration testing portfolio. Web, API and infrastructure security assessments, Linux and Active Directory, security automation, and technical write-ups."
+      description = "Anas Hamidi: information security and penetration testing portfolio. Web, API and infrastructure security assessments, ISO 27001 / BSI IT-Grundschutz / NIS2, Linux and Active Directory, and security automation."
       heroTitleLine1 = "Anas Hamidi"
       heroTitleLine2 = "Information Security, Penetration Testing & System Analysis"
       # Line under the hero title. Kept apart from `description`, which is the
       # search/social snippet and reads as a sentence, not a profile line.
-      heroSubtitle = "B.Sc. Information Technology Engineering · Application & Infrastructure Security · Linux, Networks & Risk Assessment"
+      heroSubtitle = "B.Sc. Information Technology Engineering · Application & Infrastructure Security · ISO 27001, BSI IT-Grundschutz & NIS2 · Linux & Networks"
       [[languages.en.params.heroStats]]
         value = "50+"
         label = "Reports"
@@ -150,16 +150,23 @@ defaultContentLanguageInSubdir = false
       # A url starting with http opens in a new tab.
       [[languages.en.params.pillars]]
         title = "Security Assessments & Penetration Testing"
+        icon = "shield"
         text = "Web and API penetration testing against the OWASP Top 10 and API Security Top 10. Validated findings reported to international companies via HackerOne and Bugcrowd, each documented with reproduction steps, a CVSS-based risk rating and remediation guidance."
         linkLabel = "Read the write-ups"
         url = "/en/posts/"
       [[languages.en.params.pillars]]
         title = "Infrastructure, Linux & Active Directory"
+        icon = "server"
         text = "Designed, deployed and operate a Linux-based CTF platform used to train students in offensive security. Hands-on Active Directory and internal network labs, Linux and Windows administration, and system hardening."
         linkLabel = "Visit the CTF platform"
         url = "https://ctf.anashamidi.com"
       [[languages.en.params.pillars]]
+        title = "IT Security Audit & Compliance"
+        icon = "audit"
+        text = "Knowledge of ISO/IEC 27001, BSI IT-Grundschutz, NIS2 and GDPR: risk assessment, review of technical and organisational measures, and structured audit documentation."
+      [[languages.en.params.pillars]]
         title = "Automation & Tooling"
+        icon = "code"
         text = "Python and Bash scripts that automate reconnaissance, triage and repeatable security checks, plus LLM-assisted workflows for code and data analysis."
         linkLabel = "Tooling notes"
         url = "/en/tags/automation/"
@@ -195,10 +202,10 @@ defaultContentLanguageInSubdir = false
     weight = 1
     title = "Anas Hamidi"
     [languages.de.params]
-      description = "Anas Hamidi: Portfolio für Informationssicherheit und Penetration Testing. Sicherheitsanalysen für Web, APIs und Infrastruktur, Linux und Active Directory, Security-Automatisierung und technische Write-ups."
+      description = "Anas Hamidi: Portfolio für Informationssicherheit und Penetration Testing. Sicherheitsanalysen für Web, APIs und Infrastruktur, ISO 27001 / BSI IT-Grundschutz / NIS2, Linux und Active Directory sowie Security-Automatisierung."
       heroTitleLine1 = "Anas Hamidi"
       heroTitleLine2 = "Informationssicherheit, Penetration Testing & Systemanalyse"
-      heroSubtitle = "B.Sc. Information Technology Engineering · Anwendungs- & Infrastruktursicherheit · Linux, Netzwerke & Risikobewertung"
+      heroSubtitle = "B.Sc. Information Technology Engineering · Anwendungs- & Infrastruktursicherheit · ISO 27001, BSI IT-Grundschutz & NIS2 · Linux & Netzwerke"
       [[languages.de.params.heroStats]]
         value = "50+"
         label = "Berichte"
@@ -211,16 +218,23 @@ defaultContentLanguageInSubdir = false
       # The posts are English-only, so the blog and tag links point at /en/.
       [[languages.de.params.pillars]]
         title = "Sicherheitsanalysen & Penetration Testing"
+        icon = "shield"
         text = "Penetrationstests für Webanwendungen und APIs nach OWASP Top 10 und API Security Top 10. Validierte Schwachstellen an internationale Unternehmen über HackerOne und Bugcrowd gemeldet, jeweils mit Reproduktionsschritten, Risikobewertung nach CVSS und Empfehlungen zur Behebung."
         linkLabel = "Zu den Write-ups"
         url = "/posts/"
       [[languages.de.params.pillars]]
         title = "Infrastruktur, Linux & Active Directory"
+        icon = "server"
         text = "Konzeption, Aufbau und Betrieb einer Linux-basierten CTF-Plattform für die praktische Ausbildung von Studierenden in Offensive Security. Praxis in Active-Directory- und internen Netzwerk-Labs, Linux- und Windows-Administration sowie Systemhärtung."
         linkLabel = "Zur CTF-Plattform"
         url = "https://ctf.anashamidi.com"
       [[languages.de.params.pillars]]
+        title = "IT-Sicherheitsaudit & Compliance"
+        icon = "audit"
+        text = "Kenntnisse in ISO/IEC 27001, BSI IT-Grundschutz, NIS2 und DSGVO: Risikoanalyse, Prüfung technischer und organisatorischer Maßnahmen (TOM) und strukturierte Audit-Dokumentation."
+      [[languages.de.params.pillars]]
         title = "Automatisierung & Tooling"
+        icon = "code"
         text = "Python- und Bash-Skripte, die Reconnaissance, Triage und wiederkehrende Sicherheitsprüfungen automatisieren, ergänzt durch LLM-gestützte Workflows für Code- und Datenanalyse."
         linkLabel = "Tooling-Notizen"
         url = "/en/tags/automation/"
